@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { supabase, RiskType } from '../lib/supabase';
+// import { supabase, RiskType } from '../lib/supabase';
 import { ChevronDown } from 'lucide-react';
 
 interface RiskTypeSelectorProps {

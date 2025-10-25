@@ -1,5 +1,17 @@
+
+
+
+
+
+
+
+
+
+
+
+
 import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
+// import { supabase } from '../lib/supabase';
 import { Eye, Shield, AlertTriangle, TrendingUp, FileText, Download } from 'lucide-react';
 
 interface DemographicData {

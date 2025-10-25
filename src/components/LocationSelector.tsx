@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { supabase, Country, Region, State } from '../lib/supabase';
+// import { supabase, Country, Region, State } from '../lib/supabase';
 import { ChevronDown } from 'lucide-react';
 
 interface LocationSelectorProps {
