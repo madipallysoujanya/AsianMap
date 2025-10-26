@@ -24,23 +24,6 @@ const exposurePolygon: [number, number][] = [
   [1.38, 103.64],
 ];
 
-const countries = [
-  { name: 'MALAYSIA', coords: [2.5, 103.5] as [number, number], size: 20, weight: 'bold' },
-  { name: 'SINGAPORE', coords: [1.3521, 103.8198] as [number, number], size: 16, weight: 'bold' },
-  { name: 'INDONESIA', coords: [0.5, 104.0] as [number, number], size: 20, weight: 'bold' },
-];
-
-const states = [
-  { name: 'JOHOR', coords: [1.8, 103.4] as [number, number], size: 16, weight: '600' },
-  { name: 'PAHANG', coords: [3.5, 103.0] as [number, number], size: 14, weight: '600' },
-  { name: 'NEGERI SEMBILAN', coords: [2.7, 102.0] as [number, number], size: 13, weight: '600' },
-  { name: 'MELAKA', coords: [2.2, 102.2] as [number, number], size: 13, weight: '600' },
-  { name: 'SELANGOR', coords: [3.0, 101.5] as [number, number], size: 14, weight: '600' },
-  { name: 'Riau Islands', coords: [0.9, 104.5] as [number, number], size: 13, weight: '600' },
-  { name: 'Riau', coords: [0.3, 102.0] as [number, number], size: 14, weight: '600' },
-  { name: 'Jambi', coords: [-1.5, 103.0] as [number, number], size: 14, weight: '600' },
-];
-
 const locations = [
   { name: 'Senai', coords: [1.58, 103.60] as [number, number] },
   { name: 'Taman Johor Jaya', coords: [1.53, 103.78] as [number, number] },
@@ -55,21 +38,6 @@ const locations = [
   { name: 'Central\nWater\nCatchment', coords: [1.42, 103.72] as [number, number] },
   { name: 'Western\nWater\nCatchment', coords: [1.38, 103.70] as [number, number] },
   { name: 'Tanjong\nPagar', coords: [1.28, 103.72] as [number, number] },
-  { name: 'Johor Bahru', coords: [1.47, 103.76] as [number, number] },
-  { name: 'Kota Tinggi', coords: [1.73, 103.90] as [number, number] },
-  { name: 'Mersing', coords: [2.43, 103.84] as [number, number] },
-  { name: 'Batu Pahat', coords: [1.85, 102.93] as [number, number] },
-  { name: 'Muar', coords: [2.04, 102.57] as [number, number] },
-  { name: 'Segamat', coords: [2.51, 102.82] as [number, number] },
-  { name: 'Kluang', coords: [2.03, 103.32] as [number, number] },
-  { name: 'Pontian', coords: [1.49, 103.39] as [number, number] },
-  { name: 'Kulai', coords: [1.66, 103.60] as [number, number] },
-  { name: 'Batam', coords: [1.05, 104.03] as [number, number] },
-  { name: 'Bintan', coords: [1.0, 104.45] as [number, number] },
-  { name: 'Tanjung Pinang', coords: [0.92, 104.46] as [number, number] },
-  { name: 'Karimun', coords: [1.0, 103.45] as [number, number] },
-  { name: 'Pekanbaru', coords: [0.53, 101.45] as [number, number] },
-  { name: 'Jambi', coords: [-1.59, 103.61] as [number, number] },
 ];
 
 const reservoirs = [
@@ -135,7 +103,7 @@ function MapControls() {
         <div className="flex items-center gap-3">
           <div className="font-bold text-gray-800 text-xs">Legend</div>
           <div className="flex items-center gap-2">
-            <div className="w-8 h-4 bg-gradient-to-r from-yellow-300 via-yellow-400 to-orange-500 rounded"></div>
+            <div className="w-8 h-4 bg-transparent rounded"></div>
             <span className="text-xs text-gray-700">Exposure</span>
           </div>
         </div>
@@ -148,26 +116,6 @@ function LocationLabels() {
   const map = useMap();
 
   useEffect(() => {
-    countries.forEach(country => {
-      const label = L.divIcon({
-        className: 'country-label',
-        html: `<div style="color: white; font-size: ${country.size}px; font-weight: ${country.weight}; text-shadow: 0 3px 6px rgba(0,0,0,0.9); letter-spacing: 2px; text-align: center;">${country.name}</div>`,
-        iconSize: [0, 0],
-      });
-
-      L.marker(country.coords, { icon: label }).addTo(map);
-    });
-
-    states.forEach(state => {
-      const label = L.divIcon({
-        className: 'state-label',
-        html: `<div style="color: white; font-size: ${state.size}px; font-weight: ${state.weight}; text-shadow: 0 2px 5px rgba(0,0,0,0.8); letter-spacing: 1px; text-align: center;">${state.name}</div>`,
-        iconSize: [0, 0],
-      });
-
-      L.marker(state.coords, { icon: label }).addTo(map);
-    });
-
     locations.forEach(location => {
       const label = L.divIcon({
         className: 'location-label',
@@ -177,6 +125,13 @@ function LocationLabels() {
 
       L.marker(location.coords, { icon: label }).addTo(map);
     });
+
+    const singaporeLabel = L.divIcon({
+      className: 'singapore-label',
+      html: '<div style="color: white; font-size: 14px; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">Johor Bahru</div>',
+      iconSize: [0, 0],
+    });
+    L.marker([1.47, 103.76], { icon: singaporeLabel }).addTo(map);
   }, [map]);
 
   return null;
@@ -199,9 +154,8 @@ export default function MapView() {
         <Polygon
           positions={exposurePolygon}
           pathOptions={{
-            fillColor: '#FFD700',
-            fillOpacity: 0.5,
-            color: '#FFA500',
+            fillOpacity: 0, // Removed fill color
+            color: '#404040', // Kept outline for visibility
             weight: 2,
             opacity: 0.8,
           }}
@@ -219,9 +173,8 @@ export default function MapView() {
           center={singaporeCoords}
           radius={8}
           pathOptions={{
-            fillColor: '#FFD700',
-            fillOpacity: 0.9,
-            color: '#FFA500',
+            fillOpacity: 0, // Removed fill color
+            color: '#404040', // Kept outline for visibility
             weight: 2,
           }}
         >
@@ -236,9 +189,8 @@ export default function MapView() {
             center={reservoir.coords}
             radius={6}
             pathOptions={{
-              fillColor: '#FFD700',
-              fillOpacity: 0.8,
-              color: '#FFA500',
+              fillOpacity: 0, // Removed fill color
+              color: '#404040', // Kept outline for visibility
               weight: 1,
             }}
           >
@@ -252,6 +204,18 @@ export default function MapView() {
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
